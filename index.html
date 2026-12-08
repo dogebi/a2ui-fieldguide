@@ -12,7 +12,7 @@
 <a class="skip" href="#main"><span data-lang="ko">본문으로 건너뛰기</span><span data-lang="zh">跳到正文</span></a><div class="reading-progress" aria-hidden="true"><i></i></div>
 <header class="top shell">
   <a class="brand" href="./">dogebi <span>/ FIELDGUIDE 02</span></a>
-  <nav aria-label="목차"><a href="#architecture"><span data-lang="ko">구조</span><span data-lang="zh">架构</span></a><a href="#journey"><span data-lang="ko">생성 과정</span><span data-lang="zh">生成流程</span></a><a href="#wire"><span data-lang="ko">메시지</span><span data-lang="zh">消息</span></a><a href="#try"><span data-lang="ko">직접 해보기</span><span data-lang="zh">动手试试</span></a></nav>
+  <nav aria-label="목차"><a href="#official-home"><span data-lang="ko">?</span><span data-lang="zh">??</span></a><a href="#docs-index"><span data-lang="ko">Docs</span><span data-lang="zh">??</span></a><a href="#architecture"><span data-lang="ko">구조</span><span data-lang="zh">架构</span></a><a href="#journey"><span data-lang="ko">생성 과정</span><span data-lang="zh">生成流程</span></a><a href="#wire"><span data-lang="ko">메시지</span><span data-lang="zh">消息</span></a><a href="#try"><span data-lang="ko">직접 해보기</span><span data-lang="zh">动手试试</span></a></nav>
   <div class="prefs"><div class="languages" role="group" aria-label="언어"><button type="button" data-set-lang="ko" aria-pressed="true">KO</button><button type="button" data-set-lang="zh" aria-pressed="false">CN</button></div><button class="pill" id="theme" type="button"><span data-lang="ko">다크 모드</span><span data-lang="zh">深色模式</span></button><button class="pill" id="present" type="button" aria-pressed="false"><span data-lang="ko">발표 모드</span><span data-lang="zh">演示模式</span></button></div>
 </header>
 <main id="main" class="shell">
@@ -114,6 +114,79 @@
 </div></section>
 
 <section class="source-section section-block"><p class="eyebrow">READ THE SPEC</p><h2><span data-lang="ko">원문과 규격을 확인하세요.</span><span data-lang="zh">查看官方说明与规范。</span></h2><p><span data-lang="ko">이 사이트는 공식 개요 전체를 한국어·중국어 학습 자료로 다시 구성했습니다. 코드 예시는 설명용 축약본이며 프로토콜 스키마 전체를 대신하지 않습니다.</span><span data-lang="zh">本页将官方概览重新组织为中韩双语学习材料。代码片段为说明性缩写，不能替代完整协议 schema。</span></p><div class="source-links"><a href="https://a2ui.org/concepts/overview/" target="_blank" rel="noopener noreferrer">A2UI · Overview: How A2UI Works ↗</a><a href="https://a2ui.org/specification/v1_0/" target="_blank" rel="noopener noreferrer">A2UI v1.0 Protocol Specification ↗</a><a href="https://github.com/google/A2UI" target="_blank" rel="noopener noreferrer">Google A2UI repository ↗</a></div></section>
+
+<!-- A2UI 공식 홈페이지와 Docs 메뉴를 한국어·중국어로 안내하는 추가 섹션 -->
+<section id="official-home" class="section-block expanded-home">
+  <div class="section-heading">
+    <div><p class="eyebrow">A2UI · OFFICIAL HOME</p><h2><span data-lang="ko">사용자의 목적에 맞춰 생성되는 UI</span><span data-lang="zh">随用户目标生成的界面</span></h2></div>
+    <p class="muted"><span data-lang="ko">A2UI는 에이전트가 인터랙티브 화면을 설명하고 앱이 자체 네이티브 컴포넌트로 렌더링하는 오픈소스 생성 UI 프레임워크입니다. 등록된 컴포넌트만 사용해 브랜드에 맞고 예측 가능하며 안전한 UI를 전달합니다.</span><span data-lang="zh">A2UI 是开源生成式 UI 框架：智能体描述交互界面，应用使用自身原生组件渲染。它只使用已注册组件，提供符合品牌、可预测且安全的界面。</span></p>
+  </div>
+  <div class="home-intents">
+    <article><span class="home-index">01 / PLAN</span><h3><span data-lang="ko">계획</span><span data-lang="zh">规划</span></h3><p><span data-lang="ko">식단·예산에 맞는 메뉴와 장바구니를 구성합니다.</span><span data-lang="zh">根据饮食与预算组合菜单和购物篮。</span></p></article>
+    <article><span class="home-index">02 / EXPLAIN</span><h3><span data-lang="ko">설명</span><span data-lang="zh">解释</span></h3><p><span data-lang="ko">지출 차이와 변동 항목, 다음 조치를 보여줍니다.</span><span data-lang="zh">展示支出差异、变动项目和后续操作。</span></p></article>
+    <article><span class="home-index">03 / HOST</span><h3><span data-lang="ko">준비</span><span data-lang="zh">筹备</span></h3><p><span data-lang="ko">일정·준비물·알레르기 정보를 체크리스트로 묶습니다.</span><span data-lang="zh">把日程、准备事项和过敏信息整理成清单。</span></p></article>
+    <article><span class="home-index">04 / FIX</span><h3><span data-lang="ko">해결</span><span data-lang="zh">处理</span></h3><p><span data-lang="ko">문제 상품의 수량을 확인하고 환불이나 교환을 요청합니다.</span><span data-lang="zh">确认问题商品数量并申请退款或换货。</span></p></article>
+  </div>
+  <div class="home-lower">
+    <div class="spectrum-copy"><p class="eyebrow">GENERATIVE UI SPECTRUM</p><h3><span data-lang="ko">고정 위젯에서 유연한 조합까지</span><span data-lang="zh">从固定组件到灵活组合</span></h3><p><span data-lang="ko">A2UI의 핵심은 승인된 네이티브 컴포넌트를 조합해 사용자 요청에 맞추는 것입니다.</span><span data-lang="zh">A2UI 的核心是组合获准的原生组件以适应用户请求。</span></p></div>
+    <div class="spectrum-cards">
+      <article><b>01 · PRE-BUILT</b><h4><span data-lang="ko">미리 만든 위젯</span><span data-lang="zh">预制组件</span></h4><p><span data-lang="ko">통제력은 높지만 새 흐름에는 제한적입니다.</span><span data-lang="zh">控制力高，但难适应新流程。</span></p></article>
+      <article class="spectrum-featured"><b>02 · COMPOSITION / A2UI</b><h4><span data-lang="ko">카탈로그 조합</span><span data-lang="zh">目录组合</span></h4><p><span data-lang="ko">승인된 컴포넌트를 조합하고 네이티브 스타일을 유지합니다.</span><span data-lang="zh">组合获准组件并保留原生样式。</span></p></article>
+      <article><b>03 · GENERATED CODE</b><h4><span data-lang="ko">샌드박스 코드</span><span data-lang="zh">沙盒代码</span></h4><p><span data-lang="ko">자유롭지만 앱 디자인 시스템과 격리됩니다.</span><span data-lang="zh">表达自由，但与应用设计系统隔离。</span></p></article>
+    </div>
+  </div>
+  <div class="renderer-strip"><span class="eyebrow">NATIVE RENDERERS</span><b>React</b><b>Lit</b><b>Angular</b><b>Flutter</b><b>SwiftUI</b><b>Jetpack Compose</b><a href="https://a2ui.org/quickstart/" target="_blank" rel="noopener noreferrer"><span data-lang="ko">공식 Quickstart ↗</span><span data-lang="zh">官方快速开始 ↗</span></a></div>
+</section>
+<section id="docs-index" class="section-block docs-index">
+  <div class="section-heading"><div><p class="eyebrow">A2UI DOCS · SIDEBAR MAP</p><h2><span data-lang="ko">공식 Docs 사이드바 전체 목차</span><span data-lang="zh">官方 Docs 侧边栏完整目录</span></h2></div><p class="muted"><span data-lang="ko">원본 Docs 메뉴를 주제별로 정리했습니다. 각 항목의 공식 링크에서 자세한 설명과 규격을 확인하세요.</span><span data-lang="zh">按主题整理原站 Docs 菜单。点击各项官方链接查看详细说明与规范。</span></p></div>
+  <div class="docs-layout"><aside class="docs-sidebar" aria-label="A2UI Docs sidebar"><p class="eyebrow">CONTENTS</p><div id="docs-side-links">
+    <a href="#docs-start"><span data-lang="ko">시작하기</span><span data-lang="zh">开始使用</span><small>03</small></a>
+    <a href="#docs-concepts"><span data-lang="ko">개념</span><span data-lang="zh">概念</span><small>08</small></a>
+    <a href="#docs-guides"><span data-lang="ko">가이드 · MCP</span><span data-lang="zh">集成指南 · MCP</span><small>11</small></a>
+    <a href="#docs-ecosystem"><span data-lang="ko">생태계</span><span data-lang="zh">生态</span><small>03</small></a>
+    <a href="#docs-v1"><span data-lang="ko">명세 · v1.0</span><span data-lang="zh">规范 · v1.0</span><small>06</small></a>
+    <a href="#docs-v09"><span data-lang="ko">명세 · v0.9.1</span><span data-lang="zh">规范 · v0.9.1</span><small>05</small></a>
+  </div></aside><div class="docs-groups">
+    <section class="docs-group" id="docs-start"><div class="docs-group-head"><p class="eyebrow">GETTING STARTED</p><p><span data-lang="ko">빠른 실행과 단계별 입문입니다.</span><span data-lang="zh">快速运行与分步入门。</span></p></div><div class="docs-card-grid">
+      <a class="docs-card" href="https://a2ui.org/quickstart/"><span class="docs-card-title">Quickstart ↗</span><span class="docs-card-copy"><span data-lang="ko">공식 SDK로 샘플을 빠르게 실행합니다.</span><span data-lang="zh">使用官方 SDK 快速运行示例。</span></span></a>
+      <a class="docs-card" href="https://a2ui.org/quickstart/step-by-step/"><span class="docs-card-title">Step-by-Step Walkthrough ↗</span><span class="docs-card-copy"><span data-lang="ko">실행부터 렌더링까지 단계별로 안내합니다.</span><span data-lang="zh">从启动到渲染逐步讲解。</span></span></a>
+      <a class="docs-card" href="https://go.copilotkit.ai/"><span class="docs-card-title">Playground ↗</span><span class="docs-card-copy"><span data-lang="ko">브라우저에서 프롬프트와 카탈로그를 시험합니다.</span><span data-lang="zh">在浏览器中试验提示词和目录。</span></span></a>
+    </div></section>
+    <section class="docs-group" id="docs-concepts"><div class="docs-group-head"><p class="eyebrow">CONCEPTS</p><p><span data-lang="ko">프로토콜 구성요소와 데이터 흐름입니다.</span><span data-lang="zh">协议组成部分与数据流。</span></p></div><div class="docs-card-grid">
+      <a class="docs-card" href="https://a2ui.org/concepts/overview/"><span class="docs-card-title">Overview: How A2UI Works ↗</span><span class="docs-card-copy">End-to-end generation, rendering, and actions.</span></a>
+      <a class="docs-card" href="https://a2ui.org/concepts/messages/"><span class="docs-card-title">Messages ↗</span><span class="docs-card-copy">Message types, surfaces, and updates.</span></a>
+      <a class="docs-card" href="https://a2ui.org/concepts/catalogs/"><span class="docs-card-title">Catalogs ↗</span><span class="docs-card-copy">Components and functions shared by agent and renderer.</span></a>
+      <a class="docs-card" href="https://a2ui.org/concepts/data-binding/"><span class="docs-card-title">Data Model and Data Binding ↗</span><span class="docs-card-copy">State paths and component bindings.</span></a>
+      <a class="docs-card" href="https://a2ui.org/concepts/actions-and-functions/"><span class="docs-card-title">Actions, Events and Functions ↗</span><span class="docs-card-copy">Client functions and agent events.</span></a>
+      <a class="docs-card" href="https://a2ui.org/concepts/inference-formats/"><span class="docs-card-title">Inference Formats ↗</span><span class="docs-card-copy">Model output formats and compilation.</span></a>
+      <a class="docs-card" href="https://a2ui.org/concepts/sdks/"><span class="docs-card-title">SDKs ↗</span><span class="docs-card-copy">Agent and client SDKs.</span></a>
+      <a class="docs-card" href="https://a2ui.org/concepts/glossary/"><span class="docs-card-title">Glossary ↗</span><span class="docs-card-copy">Terms used throughout the documentation.</span></a>
+    </div></section>
+    <section class="docs-group" id="docs-guides"><div class="docs-group-head"><p class="eyebrow">GUIDES · MCP</p><p><span data-lang="ko">앱·에이전트 통합, 카탈로그와 MCP 연동입니다.</span><span data-lang="zh">应用、智能体集成、目录与 MCP 接入。</span></p></div><div class="docs-card-grid">
+      <a class="docs-card" href="https://a2ui.org/guides/client-integration/"><span class="docs-card-title">How to Integrate A2UI into a Client ↗</span><span class="docs-card-copy">Connect a renderer and message processor.</span></a>
+      <a class="docs-card" href="https://a2ui.org/guides/agent-integration/"><span class="docs-card-title">How to Integrate A2UI into an Agent ↗</span><span class="docs-card-copy">Connect model output to the Agent SDK.</span></a>
+      <a class="docs-card" href="https://a2ui.org/guides/defining-a-catalog/"><span class="docs-card-title">How to Define a Catalog ↗</span><span class="docs-card-copy">Define component and function contracts.</span></a>
+      <a class="docs-card" href="https://a2ui.org/guides/macros/"><span class="docs-card-title">Using Macros ↗</span><span class="docs-card-copy">Reuse server-side UI patterns.</span></a>
+      <a class="docs-card" href="https://a2ui.org/guides/extending-the-agent-sdk/"><span class="docs-card-title">How to Extend the A2UI Agent SDK ↗</span><span class="docs-card-copy">Extend skill generation and compilation.</span></a>
+      <a class="docs-card" href="https://a2ui.org/guides/mcp-overview/"><span class="docs-card-title">MCP Integration Overview ↗</span><span class="docs-card-copy">Choose among MCP integration patterns.</span></a>
+      <a class="docs-card" href="https://a2ui.org/guides/mcp-catalog/"><span class="docs-card-title">Call MCP Tools from A2UI ↗</span><span class="docs-card-copy">Call tools and write results into model state.</span></a>
+      <a class="docs-card" href="https://a2ui.org/guides/a2ui-over-mcp/"><span class="docs-card-title">Serve A2UI Layouts from an MCP Server ↗</span><span class="docs-card-copy">Serve reusable layouts and data.</span></a>
+      <a class="docs-card" href="https://a2ui.org/guides/mcp-apps-in-a2ui/"><span class="docs-card-title">Embed MCP Apps in A2UI Surfaces ↗</span><span class="docs-card-copy">Embed isolated MCP app interfaces.</span></a>
+      <a class="docs-card" href="https://a2ui.org/guides/a2ui-in-mcp-apps/"><span class="docs-card-title">Render A2UI Inside an MCP App ↗</span><span class="docs-card-copy">Host an A2UI renderer inside an MCP app.</span></a>
+      <a class="docs-card" href="https://a2ui.org/guides/authoring-universal-components/"><span class="docs-card-title">Authoring Universal Web Components ↗</span><span class="docs-card-copy">Build reusable components across web renderers.</span></a>
+    </div></section>
+    <section class="docs-group" id="docs-ecosystem"><div class="docs-group-head"><p class="eyebrow">ECOSYSTEM</p><p><span data-lang="ko">로드맵, 커뮤니티와 지원 경로입니다.</span><span data-lang="zh">路线图、社区与支持渠道。</span></p></div><div class="docs-card-grid">
+      <a class="docs-card" href="https://a2ui.org/roadmap/"><span class="docs-card-title">Roadmap ↗</span></a><a class="docs-card" href="https://a2ui.org/ecosystem/renderers/"><span class="docs-card-title">Community Projects ↗</span></a><a class="docs-card" href="https://a2ui.org/get-help/"><span class="docs-card-title">Get Help ↗</span></a>
+    </div></section>
+    <section class="docs-group" id="docs-v1"><div class="docs-group-head"><p class="eyebrow">SPECIFICATIONS · V1.0 CURRENT</p><p><span data-lang="ko">현재 버전의 규격과 확장입니다.</span><span data-lang="zh">当前版本规范与扩展。</span></p></div><div class="docs-card-grid">
+      <a class="docs-card" href="https://a2ui.org/specification/v1.0-a2ui/"><span class="docs-card-title">Protocol Specification ↗</span></a><a class="docs-card" href="https://a2ui.org/specification/v1.0/schemas/"><span class="docs-card-title">JSON Schemas ↗</span></a><a class="docs-card" href="https://a2ui.org/specification/v1.0-basic-catalog-implementation-guide/"><span class="docs-card-title">Basic Catalog Guide ↗</span></a><a class="docs-card" href="https://a2ui.org/specification/v1.0-a2ui-extension-specification/"><span class="docs-card-title">A2A Extension ↗</span></a><a class="docs-card" href="https://a2ui.org/specification/v1.0-mcp-extension-specification/"><span class="docs-card-title">MCP Extension ↗</span></a><a class="docs-card" href="https://a2ui.org/specification/v1.0-evolution-guide/"><span class="docs-card-title">Evolution Guide ↗</span></a>
+    </div></section>
+    <section class="docs-group" id="docs-v09"><div class="docs-group-head"><p class="eyebrow">SPECIFICATIONS · V0.9.1</p><p><span data-lang="ko">이전 버전의 규격과 호환성 문서입니다.</span><span data-lang="zh">旧版规范与兼容性文档。</span></p></div><div class="docs-card-grid">
+      <a class="docs-card" href="https://a2ui.org/specification/v0.9.1-a2ui/"><span class="docs-card-title">Protocol Specification ↗</span></a><a class="docs-card" href="https://a2ui.org/specification/v0.9.1/schemas/"><span class="docs-card-title">JSON Schemas ↗</span></a><a class="docs-card" href="https://a2ui.org/specification/v0.9.1-basic-catalog-implementation-guide/"><span class="docs-card-title">Basic Catalog Guide ↗</span></a><a class="docs-card" href="https://a2ui.org/specification/v0.9.1-a2ui-extension-specification/"><span class="docs-card-title">A2A Extension ↗</span></a><a class="docs-card" href="https://a2ui.org/specification/v0.9.1-evolution-guide/"><span class="docs-card-title">Evolution Guide ↗</span></a>
+    </div></section>
+  </div></div><p class="docs-footnote"><span data-lang="ko">이곳은 원문 복제가 아닌 목차 안내와 공식 링크입니다.</span><span data-lang="zh">此处为目录导读与官方链接，不复制原文。</span></p>
+</section>
+
 </main>
 <footer class="shell"><a class="brand" href="./">dogebi <span>/ FIELDGUIDE 02</span></a><span>Original diagrams · <a href="https://a2ui.org/concepts/overview/">official source</a></span></footer>
 <script src="./app.js" defer></script>
