@@ -1,0 +1,27 @@
+﻿# A2UI Fieldguide implementation plan
+
+## Goal
+Create an original, complete learning page for the A2UI Overview article, covering its architecture and every step of the flight-booking example, then publish it as a GitHub Pages project site.
+
+## Design tokens
+- Palette: mist `#ebf0ed`, ink `#13212a`, deep slate `#1b2931`, teal `#0c746f`, rose `#8b2045`, rule `#c5d2d0`.
+- Type: system sans for technical reading; Georgia/CJK serif for the large editorial title; monospace only for protocol names and code.
+- Layout: editorial two-column opening with a custom pipeline drawing; persistent chapter index beside a sticky interactive scene; full-width protocol and implementation sections.
+- Principles: borrow the Codex Video Atlas language selector, theme toggle, progress marker, diagram-first opening, and presentation mode. Keep the A2UI-specific visual signature in a green wire protocol trace and a runnable flight booking surface.
+
+## Wireframe
+```text
+┌ brand + chapters + KO/CN + theme + present ┐
+│ editorial hero + A2UI pipeline drawing      │
+├ chapter rail ┬ selected explanation + demo  ┤
+│ 01 catalog   │ original concepts + states    │
+│ 02 skill     │ versioned message examples   │
+│ ...          │ action loop + boundaries     │
+└ sources and implementation links ───────────┘
+```
+
+## Content coverage
+Explain catalog/schema, skill generation, domain tools and agent runtime, prompting, incremental compilation/validation, transport messages, v1.0 vs v0.9 differences, renderer/data binding, local state, user actions, static payloads, supported transports, SDK locations, and the source's flight example.
+
+## Review before implementation
+The reference's teal/editorial palette and bilingual navigation fit the requested style. The A2UI subject should not reuse video frames or generic cards; use an original protocol-flow diagram and a live booking surface instead. Keep the official source linked and paraphrase its explanations rather than reproducing its article text verbatim.

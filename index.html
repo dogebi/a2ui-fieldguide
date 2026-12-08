@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- A2UI 에이전트와 클라이언트 사이의 UI 프로토콜을 설명하는 학습 사이트 -->
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A2UI 카탈로그, 에이전트, 검증된 메시지, 클라이언트 렌더링과 사용자 액션까지 전체 흐름을 살펴봅니다.">
+<meta property="og:title" content="A2UI Fieldguide — UI가 오가는 길"><meta property="og:description" content="에이전트가 만든 UI를 클라이언트가 그리는 A2UI 전체 흐름 안내서.">
+<title>A2UI Fieldguide — UI가 오가는 길</title><link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('a2ui-theme')||'light'}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-lang="ko">본문으로 건너뛰기</span><span data-lang="zh">跳到正文</span></a><div class="reading-progress" aria-hidden="true"><i></i></div>
+<header class="top shell">
+  <a class="brand" href="./">dogebi <span>/ FIELDGUIDE 02</span></a>
+  <nav aria-label="목차"><a href="#architecture"><span data-lang="ko">구조</span><span data-lang="zh">架构</span></a><a href="#journey"><span data-lang="ko">생성 과정</span><span data-lang="zh">生成流程</span></a><a href="#wire"><span data-lang="ko">메시지</span><span data-lang="zh">消息</span></a><a href="#try"><span data-lang="ko">직접 해보기</span><span data-lang="zh">动手试试</span></a></nav>
+  <div class="prefs"><div class="languages" role="group" aria-label="언어"><button type="button" data-set-lang="ko" aria-pressed="true">KO</button><button type="button" data-set-lang="zh" aria-pressed="false">CN</button></div><button class="pill" id="theme" type="button"><span data-lang="ko">다크 모드</span><span data-lang="zh">深色模式</span></button><button class="pill" id="present" type="button" aria-pressed="false"><span data-lang="ko">발표 모드</span><span data-lang="zh">演示模式</span></button></div>
+</header>
+<main id="main" class="shell">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy"><p class="eyebrow">AGENT → UI → ACTION</p>
+  <h1 id="hero-title"><span data-lang="ko">UI가 오가는<br><em>길을 따라가다.</em></span><span data-lang="zh">沿着 UI 的<br><em>往返路径。</em></span></h1>
+  <p class="lead"><span data-lang="ko">A2UI는 에이전트가 UI를 묘사하고, 앱이 자기 위젯으로 그린 뒤, 사용자의 명시적인 행동을 다시 에이전트에 돌려주는 프로토콜입니다.</span><span data-lang="zh">A2UI 让智能体描述界面，由应用使用自己的控件渲染，再把用户明确触发的操作发回智能体。</span></p>
+  <a class="primary" href="#architecture"><span data-lang="ko">흐름부터 보기 ↓</span><span data-lang="zh">从流程开始 ↓</span></a>
+  <div class="stats"><div><b>6</b><span data-lang="ko">생성 단계</span><span data-lang="zh">个生成阶段</span></div><div><b>3</b><span data-lang="ko">핵심 메시지</span><span data-lang="zh">种核心消息</span></div><div><b>2</b><span data-lang="ko">프로토콜 버전</span><span data-lang="zh">个协议版本</span></div></div></div>
+  <div class="hero-visual"><div class="diagram-head"><span data-lang="ko">한 번의 왕복</span><span data-lang="zh">一次完整往返</span><span class="diagram-live"><i></i> LIVE TRACE</span></div>
+  <svg class="pipeline" viewBox="0 0 660 390" role="img" aria-labelledby="pipe-title pipe-desc"><title id="pipe-title">A2UI 파이프라인</title><desc id="pipe-desc">서버 에이전트에서 검증된 UI 메시지가 전송 계층을 거쳐 클라이언트로 전달되고 action이 돌아옵니다.</desc>
+  <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".16"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
+  <rect width="660" height="390" fill="url(#grid)"/><rect class="zone" x="18" y="36" width="260" height="278" rx="5"/><rect class="zone client-zone" x="382" y="36" width="260" height="278" rx="5"/>
+  <text class="zone-title" x="38" y="65">SERVER · AGENT</text><text class="zone-title" x="402" y="65">CLIENT · APP</text>
+  <rect class="node" x="40" y="91" width="216" height="55" rx="4"/><text class="node-title" x="55" y="116" data-ko="카탈로그 + 도메인 도구" data-zh="目录 + 领域工具">카탈로그 + 도메인 도구</text><text class="node-sub" x="55" y="135">catalog.json · flight API</text>
+  <rect class="node sdk" x="40" y="173" width="216" height="102" rx="4"/><text class="node-title" x="55" y="198">A2UI Agent SDK</text><text class="node-sub" x="55" y="220" data-ko="스킬 생성기 · 컴파일러" data-zh="技能生成器 · 编译器">스킬 생성기 · 컴파일러</text><text class="node-sub" x="55" y="242" data-ko="스키마 검증 · 메시지 출력" data-zh="模式验证 · 输出消息">스키마 검증 · 메시지 출력</text>
+  <rect class="node transport" x="297" y="116" width="66" height="152" rx="4"/><text class="transport-label" x="330" y="143" text-anchor="middle">AG-UI</text><text class="transport-label" x="330" y="170" text-anchor="middle">A2A</text><text class="transport-label" x="330" y="197" text-anchor="middle">MCP</text><text class="transport-label" x="330" y="224" text-anchor="middle">WS</text>
+  <rect class="node renderer" x="406" y="101" width="212" height="72" rx="4"/><text class="node-title" x="422" y="128">A2UI Renderer</text><text class="node-sub" x="422" y="150" data-ko="카탈로그를 네이티브 위젯으로" data-zh="目录组件转换为原生控件">카탈로그를 네이티브 위젯으로</text>
+  <rect class="node surface" x="406" y="199" width="212" height="76" rx="4"/><text class="node-title" x="422" y="227" data-ko="화면 Surface" data-zh="界面 Surface">화면 Surface</text><text class="node-sub" x="422" y="250" data-ko="상태 편집은 앱 안에서" data-zh="状态在客户端本地更新">상태 편집은 앱 안에서</text>
+  <path class="wire outgoing" d="M256 190C276 190 279 144 296 144M364 144C383 144 387 136 406 136" marker-end="url(#arrow)"/><path class="wire outgoing second" d="M256 242C280 242 275 239 296 239M364 239C382 239 388 237 406 237" marker-end="url(#arrow)"/><path class="wire returning" d="M406 259C388 295 382 296 364 296M296 296C278 296 274 288 256 288" marker-end="url(#arrow)"/>
+  <text class="wire-note" x="330" y="81" text-anchor="middle" data-ko="UI + DATA ↓" data-zh="UI + DATA ↓">UI + DATA ↓</text><text class="wire-note return-note" x="330" y="333" text-anchor="middle">↑ action(context)</text><text class="svg-caption" x="22" y="370" data-ko="에이전트는 구조를 말하고, 앱은 허용한 컴포넌트만 그립니다." data-zh="智能体描述结构，应用只渲染目录中允许的组件。">에이전트는 구조를 말하고, 앱은 허용한 컴포넌트만 그립니다。</text></svg>
+  <p class="caption"><span data-lang="ko">개념을 설명하기 위해 새로 그린 구조도입니다.</span><span data-lang="zh">为说明概念而原创绘制的架构图。</span></p></div>
+</section>
+
+<section id="architecture" class="section-block">
+  <div class="section-heading"><div><p class="eyebrow">THE BOUNDARY</p><h2><span data-lang="ko">에이전트가 화면을<br>소유하지는 않습니다.</span><span data-lang="zh">智能体并不拥有<br>整个应用界面。</span></h2></div><p class="muted"><span data-lang="ko">A2UI가 정의하는 건 화면의 한 영역인 surface입니다. 앱의 내비게이션과 바깥 UI는 앱이 계속 소유합니다.</span><span data-lang="zh">A2UI 描述屏幕中的一个 surface。导航、应用外壳和其他界面仍由应用掌控。</span></p></div>
+  <div class="boundary-grid"><article><span class="role-mark">A</span><h3><span data-lang="ko">에이전트 쪽</span><span data-lang="zh">智能体一侧</span></h3><p><span data-lang="ko">SDK에 카탈로그를 제공하면 스킬 생성기가 모델 지침과 문법을 만듭니다. 모델 실행기와 도메인 API는 SDK 바깥에서 동작하고, UI 표현을 컴파일러에 전달합니다.</span><span data-lang="zh">SDK 接收组件目录后生成模型指令和语法。模型运行时与领域 API 位于 SDK 之外，负责调用工具并把界面描述交给编译器。</span></p><small>catalog → skill → compile</small></article>
+  <article><span class="role-mark client-mark">C</span><h3><span data-lang="ko">클라이언트 쪽</span><span data-lang="zh">客户端一侧</span></h3><p><span data-lang="ko">앱은 renderer와 UI 구성 요소 구현을 호스팅합니다. Flutter·웹·SwiftUI·Compose 앱은 각자 자기 위젯으로 같은 프로토콜을 화면에 그릴 수 있습니다.</span><span data-lang="zh">应用托管 renderer 和组件实现。Flutter、Web、SwiftUI、Compose 客户端可用各自控件渲染同一协议。</span></p><small>messages → native widgets</small></article></div>
+  <aside class="note"><b>A2UI</b><p><span data-lang="ko">서버가 임의 HTML이나 실행 코드를 보내는 모델이 아닙니다. 클라이언트 카탈로그가 허용한 컴포넌트와 속성으로 UI를 제한합니다.</span><span data-lang="zh">这不是服务器下发任意 HTML 或可执行代码的模式。客户端目录限定了可用组件和属性。</span></p></aside>
+</section>
+
+<section id="journey" class="explorer section-block">
+  <div class="section-heading"><div><p class="eyebrow">FROM REQUEST TO TAP</p><h2><span data-lang="ko">한 요청을 여섯 단계로 따라갑니다.</span><span data-lang="zh">用六个阶段跟踪一次请求。</span></h2></div><p class="muted"><span data-lang="ko">예제는 베를린 출발·샌프란시스코 도착편과 10월 19일 귀국편을 찾는 예약 도우미입니다.</span><span data-lang="zh">示例是一个航班助手：查找柏林至旧金山的航班，以及 10 月 19 日的返程航班。</span></p></div>
+  <div class="explore-grid"><div class="chapter-column"><ol id="chapter-list">
+    <li><button class="chapter-button" data-step="0" aria-current="step"><span>01</span><b><span data-lang="ko">카탈로그 정의</span><span data-lang="zh">定义目录</span></b><small>JSON Schema · components</small></button></li>
+    <li><button class="chapter-button" data-step="1"><span>02</span><b><span data-lang="ko">모델 스킬 생성</span><span data-lang="zh">生成模型技能</span></b><small>grammar · signatures</small></button></li>
+    <li><button class="chapter-button" data-step="2"><span>03</span><b><span data-lang="ko">요청과 도메인 데이터</span><span data-lang="zh">请求与领域数据</span></b><small>tools · prompt</small></button></li>
+    <li><button class="chapter-button" data-step="3"><span>04</span><b><span data-lang="ko">스트리밍 컴파일·검증</span><span data-lang="zh">流式编译与验证</span></b><small>parse · validate · emit</small></button></li>
+    <li><button class="chapter-button" data-step="4"><span>05</span><b><span data-lang="ko">클라이언트 렌더링</span><span data-lang="zh">客户端渲染</span></b><small>surface · data binding</small></button></li>
+    <li><button class="chapter-button" data-step="5"><span>06</span><b><span data-lang="ko">사용자 액션 회신</span><span data-lang="zh">回传用户操作</span></b><small>local state · action</small></button></li>
+  </ol></div>
+  <article class="scene" aria-live="polite"><div class="scene-top"><span id="scene-index">01 / 06</span><span id="scene-tag">SERVER CONFIG</span></div>
+    <h3 id="scene-title"></h3><p class="scene-copy"></p>
+    <div class="code-window"><div class="code-head"><span>catalog.json · FlightCard</span><span>JSON SCHEMA</span></div><pre><code>{
+  "FlightCard": {
+    "type": "object",
+    "properties": {
+      "component": {"const": "FlightCard"},
+      "flightNumber": {"$ref": "common_types.json#/$defs/DynamicString"},
+      "origin": {"type": "string"},
+      "destination": {"type": "string"},
+      "price": {"type": "number"},
+      "passengers": {"type": "integer"}
+    },
+    "required": ["component", "flightNumber", "origin",
+      "destination", "price", "passengers"]
+  }
+}</code></pre></div>
+    <div class="scene-controls"><button class="pill" id="prev" type="button">← <span data-lang="ko">이전</span><span data-lang="zh">上一步</span></button><button class="pill" id="next" type="button"><span data-lang="ko">다음</span><span data-lang="zh">下一步</span> →</button></div>
+  </article></div>
+</section>
+
+<section class="detail-grid section-block">
+  <article class="detail-row"><span class="detail-no">02</span><div><p class="eyebrow">GENERATE THE SKILL</p><h3><span data-lang="ko">카탈로그에서 출력 계약을 만듭니다.</span><span data-lang="zh">从目录生成输出契约。</span></h3><p><span data-lang="ko">스킬 생성기는 선택한 inference format의 문법과 카탈로그의 컴포넌트·함수 시그니처를 결합합니다. Express를 쓰면 모델에게 블록 경계, 컴포넌트 생성 문법, 데이터 바인딩 규칙을 안내합니다.</span><span data-lang="zh">技能生成器把推理格式语法与目录中的组件、函数签名组合。Express 会规定代码块边界、组件构造语法和数据绑定规则。</span></p><div class="inline-code">catalog → format grammar + signatures → A2UI skill</div></div></article>
+  <article class="detail-row"><span class="detail-no">03</span><div><p class="eyebrow">PROMPT THE MODEL</p><h3><span data-lang="ko">도메인 도구가 사실 데이터를 가져옵니다.</span><span data-lang="zh">领域工具提供业务数据。</span></h3><p><span data-lang="ko">에이전트 코드는 항공편 검색 API를 불러 실제 선택지를 얻습니다. 사용자 요청·항공편 결과·A2UI 스킬이 모델 입력에 들어가며, 모델은 문단 대신 인원 수를 조절하는 폼이 적절하다고 판단할 수 있습니다.</span><span data-lang="zh">智能体调用航班搜索 API 获取结果，再把请求、航班数据和 A2UI 技能交给模型。模型可判断乘客数量控件比纯文字更适合当前任务。</span></p><div class="inline-code">searchFlights(BER → SFO) → results + prompt</div></div></article>
+  <article class="detail-row"><span class="detail-no">04</span><div><p class="eyebrow">COMPILE & VALIDATE</p><h3><span data-lang="ko">생성 토큰을 확인하며 메시지로 바꿉니다.</span><span data-lang="zh">边接收生成内容，边验证并转换为消息。</span></h3><p><span data-lang="ko">모델은 와이어 JSON 대신 Express 같은 압축된 형식으로 UI와 초기 값을 스트리밍할 수 있습니다. 컴파일러는 중간 표현으로 파싱하고 컴포넌트·속성을 검사한 뒤 surface, 레이아웃, 데이터 메시지를 냅니다. 오류는 완성 뒤가 아니라 스트림 도중 발견할 수 있습니다.</span><span data-lang="zh">模型可用 Express 等紧凑格式流式输出界面和初始值。编译器解析为中间表示，检查组件与属性，再输出 surface、布局和数据消息；错误可在流式处理中发现。</span></p><div class="inline-code">stream → parse → validate → emit messages</div></div></article>
+  <article class="detail-row"><span class="detail-no">05</span><div><p class="eyebrow">RENDER ON THE CLIENT</p><h3><span data-lang="ko">평탄한 목록과 데이터가 화면 트리가 됩니다.</span><span data-lang="zh">扁平列表与数据组成界面树。</span></h3><p><span data-lang="ko">Renderer는 surface를 만들고 초기 데이터를 저장합니다. root에서 child·children ID를 따라 트리를 구성하고, /outbound/pax 같은 경로를 값에 연결해 네이티브 위젯의 속성으로 반영합니다.</span><span data-lang="zh">Renderer 创建 surface 并保存初始数据，从 root 沿 child/children ID 建立树，再把 /outbound/pax 等路径绑定到控件属性。</span></p><div class="inline-code">component tree + bound data → platform widgets</div></div></article>
+  <article class="detail-row"><span class="detail-no">06</span><div><p class="eyebrow">HANDLE USER ACTIONS</p><h3><span data-lang="ko">로컬 변경과 에이전트 호출은 분리됩니다.</span><span data-lang="zh">本地修改与智能体调用彼此分开。</span></h3><p><span data-lang="ko">인원 수의 +/− 조작은 클라이언트 데이터 모델을 즉시 바꾸지만 그 자체로 서버 호출을 만들지 않습니다. 예약 확인 버튼을 눌렀을 때에만 현재 값을 해석한 action과 이벤트 출처가 에이전트로 돌아갑니다.</span><span data-lang="zh">加减乘客数只更新客户端数据，不会自行调用服务器。用户点击确认后，客户端才解析最新值并将 action 与触发来源发送给智能体。</span></p><div class="inline-code">edit → local state · confirm → action(context)</div></div></article>
+</section>
+
+<section id="wire" class="wire-section section-block">
+  <div class="section-heading"><div><p class="eyebrow">WHAT CROSSES THE WIRE</p><h2><span data-lang="ko">화면 대신 구조화된 메시지를 보냅니다.</span><span data-lang="zh">传输结构化消息，而不是屏幕截图。</span></h2></div><p class="muted"><span data-lang="ko">메시지는 surface와 카탈로그를 가리킵니다. v1.0은 바인딩에 @path를, v0.9.1은 path를 씁니다.</span><span data-lang="zh">消息引用 surface 和组件目录。v1.0 使用 @path，v0.9.1 使用 path 表示绑定。</span></p></div>
+  <div class="version-switch" role="group" aria-label="프로토콜 버전"><button type="button" data-version="1" aria-pressed="true">A2UI v1.0</button><button type="button" data-version="09" aria-pressed="false">A2UI v0.9.1</button><span id="version-note"></span></div>
+  <div class="message-grid">
+  <article class="message-card"><div class="code-head"><span>01 · CREATE SURFACE</span><span>SERVER → CLIENT</span></div><p><span data-lang="ko">렌더링 영역을 열고 컴포넌트 어휘를 지정합니다.</span><span data-lang="zh">创建渲染区域并指定组件目录。</span></p><pre><code id="code-create"></code></pre></article>
+  <article class="message-card"><div class="code-head"><span>02 · UPDATE COMPONENTS</span><span>SERVER → CLIENT</span></div><p><span data-lang="ko">검증된 UI 노드와 데이터 경로를 전달합니다.</span><span data-lang="zh">传递已验证的组件节点与数据路径。</span></p><pre><code id="code-components"></code></pre></article>
+  <article class="message-card"><div class="code-head"><span>03 · UPDATE DATA MODEL</span><span>SERVER → CLIENT</span></div><p><span data-lang="ko">예약 상태와 초기 값을 채웁니다.</span><span data-lang="zh">填入预订状态与初始值。</span></p><pre><code id="code-data"></code></pre></article>
+  <article class="message-card return-card"><div class="code-head"><span>04 · ACTION</span><span>CLIENT → AGENT</span></div><p><span data-lang="ko">확인 버튼을 누르면 현재 값과 발생 지점을 돌려줍니다.</span><span data-lang="zh">点击确认时回传当前值和触发位置。</span></p><pre><code id="code-action"></code></pre></article></div>
+  <div class="version-diff"><span class="diff-mark">v1 ↔ v0.9.1</span><p><span data-lang="ko">기본 흐름은 유사합니다. v0.9.1은 version 값 v0.9, 카탈로그 경로 v0_9, 바인딩 객체 {path: …}를 사용합니다. v1.0은 version 1.0, v1 카탈로그 경로, {@path: …} 바인딩을 사용하며 초기 components와 dataModel을 createSurface에 포함할 수도 있습니다.</span><span data-lang="zh">总体流程相似。v0.9.1 使用版本 v0.9、v0_9 目录路径和 {path: …} 绑定。v1.0 使用版本 1.0、v1 目录路径及 {@path: …}，也可把初始 components 与 dataModel 内联到 createSurface。</span></p></div>
+</section>
+
+<section id="try" class="playground section-block">
+  <div class="section-heading"><div><p class="eyebrow">A SMALL ROUND TRIP</p><h2><span data-lang="ko">버튼을 눌러 action을 만들어보세요.</span><span data-lang="zh">点按按钮，生成一条 action。</span></h2></div><p class="muted"><span data-lang="ko">이 데모는 프로토콜 상태 흐름을 브라우저에서 재현합니다. 실제 항공편 API는 호출하지 않습니다.</span><span data-lang="zh">此演示只在浏览器模拟协议状态，不会调用真实航班 API。</span></p></div>
+  <div class="play-grid"><div class="booking-surface"><div class="surface-heading"><span class="surface-dot"></span><span>A2UI SURFACE</span><span class="surface-id">flight-booking-surface</span></div>
+  <p class="trip-direction">OUTBOUND · OCT 12</p><h3>Berlin <span>→</span> San Francisco</h3><p class="flight-meta">LH 454 · nonstop · €455 / person</p>
+  <div class="passenger-row"><div><b><span data-lang="ko">가는 편 인원</span><span data-lang="zh">去程乘客</span></b><small>$/outbound/pax</small></div><div class="stepper"><button type="button" id="minus" aria-label="가는 편 인원 감소">−</button><output id="outbound-count" aria-live="polite">1</output><button type="button" id="plus" aria-label="가는 편 인원 증가">+</button></div></div>
+  <p class="trip-direction">RETURN · OCT 19</p><h3>San Francisco <span>→</span> Berlin</h3><p class="flight-meta">UA 901 · nonstop · €485 / person</p>
+  <div class="passenger-row"><div><b><span data-lang="ko">귀국 편 인원</span><span data-lang="zh">返程乘客</span></b><small>$/return/pax</small></div><div class="stepper"><button type="button" id="return-minus" aria-label="귀국 인원 감소">−</button><output id="return-count" aria-live="polite">2</output><button type="button" id="return-plus" aria-label="귀국 인원 증가">+</button></div></div>
+  <div class="booking-total"><span><span data-lang="ko">현재 합계</span><span data-lang="zh">当前总价</span></span><b id="total">€1,425</b></div><button class="confirm" id="confirm" type="button"><span data-lang="ko">예약 확인 이벤트 보내기</span><span data-lang="zh">发送预订确认事件</span></button></div>
+  <div class="event-panel"><div class="code-head"><span>AGENT RECEIVED</span><span id="event-status">WAITING</span></div><p><span data-lang="ko">인원 변경은 로컬에 머뭅니다. 확인을 누르면 action이 전송됩니다.</span><span data-lang="zh">人数修改留在客户端。点击确认后才发送 action。</span></p><pre><code id="event-json">// confirm_booking 이벤트 대기</code></pre><div class="event-foot"><span class="pulse"></span><span data-lang="ko">명시적 사용자 트리거만 전송</span><span data-lang="zh">仅发送用户明确触发的事件</span></div></div></div>
+</section>
+
+<section class="implementation section-block"><div class="section-heading"><div><p class="eyebrow">IMPLEMENTATION NOTES</p><h2><span data-lang="ko">전송과 구현 방식은 열려 있습니다.</span><span data-lang="zh">传输与实现方式保持开放。</span></h2></div><p class="muted"><span data-lang="ko">A2UI는 화면 계약을 정합니다. 도메인 동작과 앱의 바깥 화면은 구현 측 책임입니다.</span><span data-lang="zh">A2UI 定义界面契约；业务行为和应用外壳由具体实现负责。</span></p></div>
+<div class="implementation-list">
+  <article><h3>Transport</h3><p><span data-lang="ko">AG-UI, A2A, MCP, WebSocket 등으로 메시지를 전달할 수 있습니다. 메시지 구조와 전송 연결은 다른 계층입니다.</span><span data-lang="zh">消息可通过 AG-UI、A2A、MCP 或 WebSocket 传输。消息结构和连接方式属于不同层。</span></p></article>
+  <article><h3>Dynamic or static</h3><p><span data-lang="ko">요청 때 모델이 UI를 생성하거나, 미리 작성된 A2UI payload를 MCP 서버 등이 에이전트를 통해 보낼 수도 있습니다.</span><span data-lang="zh">界面可在请求时生成，也可预先编写后由 MCP 服务等经智能体发送。</span></p></article>
+  <article><h3>SDK boundaries</h3><p><span data-lang="ko">Agent SDK는 스킬 생성·컴파일·검증에 집중합니다. 도메인 도구 호출과 LLM 실행은 에이전트 런타임, 실제 위젯은 클라이언트가 담당합니다.</span><span data-lang="zh">Agent SDK 聚焦技能生成、编译与验证。领域工具和模型运行由智能体负责，原生控件由客户端实现。</span></p></article>
+  <article><h3>Domain responsibility</h3><p><span data-lang="ko">예약 버튼 렌더링이 실제 예약을 뜻하지는 않습니다. 액션을 받은 에이전트가 가격·재고·권한을 확인하고 도메인 도구를 호출해야 합니다.</span><span data-lang="zh">按钮出现不代表预订已完成。智能体仍需校验价格、库存和权限，再调用真实业务工具。</span></p></article>
+</div></section>
+
+<section class="source-section section-block"><p class="eyebrow">READ THE SPEC</p><h2><span data-lang="ko">원문과 규격을 확인하세요.</span><span data-lang="zh">查看官方说明与规范。</span></h2><p><span data-lang="ko">이 사이트는 공식 개요 전체를 한국어·중국어 학습 자료로 다시 구성했습니다. 코드 예시는 설명용 축약본이며 프로토콜 스키마 전체를 대신하지 않습니다.</span><span data-lang="zh">本页将官方概览重新组织为中韩双语学习材料。代码片段为说明性缩写，不能替代完整协议 schema。</span></p><div class="source-links"><a href="https://a2ui.org/concepts/overview/" target="_blank" rel="noopener noreferrer">A2UI · Overview: How A2UI Works ↗</a><a href="https://a2ui.org/specification/v1_0/" target="_blank" rel="noopener noreferrer">A2UI v1.0 Protocol Specification ↗</a><a href="https://github.com/google/A2UI" target="_blank" rel="noopener noreferrer">Google A2UI repository ↗</a></div></section>
+</main>
+<footer class="shell"><a class="brand" href="./">dogebi <span>/ FIELDGUIDE 02</span></a><span>Original diagrams · <a href="https://a2ui.org/concepts/overview/">official source</a></span></footer>
+<script src="./app.js" defer></script>
+</body></html>
