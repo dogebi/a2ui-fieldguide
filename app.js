@@ -167,3 +167,24 @@ if (formFactorRoot && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
     else if (isInView) playMessage();
   });
 }
+
+const spectrumRange = document.querySelector('#spectrum-level');
+const spectrumCards = [...document.querySelectorAll('[data-spectrum-card]')];
+if (spectrumRange && spectrumCards.length) {
+  const updateSpectrum = () => {
+    spectrumCards.forEach((card) => card.classList.toggle('is-active', card.dataset.spectrumCard === spectrumRange.value));
+  };
+  spectrumRange.addEventListener('input', updateSpectrum);
+  updateSpectrum();
+}
+
+const copySkillCommand = document.querySelector('#copy-a2ui-command');
+copySkillCommand?.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('npx skills add a2ui-project/a2ui');
+    copySkillCommand.dataset.copied = 'true';
+    window.setTimeout(() => delete copySkillCommand.dataset.copied, 1600);
+  } catch {
+    copySkillCommand.title = 'Select and copy the command shown next to this button.';
+  }
+});

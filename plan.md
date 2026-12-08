@@ -30,3 +30,6 @@ The reference's teal/editorial palette and bilingual navigation fit the requeste
 
 ## Animation follow-up
 Recreate the official masthead visual as a responsive local animation: one A2UI message fans out to TV, desktop, tablet, phone, and watch previews; rotate through order, spend-chart, and delivery-slot payloads; pause offscreen and honor reduced-motion settings.
+
+## Content fidelity pass
+Map each official homepage section in order, preserve its examples and comparison claims with original Korean/Chinese phrasing, and give every Docs sidebar card a topic-specific bilingual description. Keep official links for details and changing specifications.

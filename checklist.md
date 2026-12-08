@@ -19,3 +19,9 @@
 - [x] Recreate the visual in the A2UI Fieldguide masthead and connect its message states to all five form factors.
 - [x] Verify reduced motion, language switching, and responsive overflow.
 - [x] Commit and publish the animation update.
+
+## Content fidelity pass
+- [x] Re-audit every section of the official landing page.
+- [x] Expand homepage examples, product claims, spectrum tradeoffs, ecosystem and next steps in Korean and Chinese.
+- [x] Replace English-only Docs summaries with accurate topic-specific bilingual descriptions.
+- [x] Verify content coverage, links, language switching, responsive layout, and publish.
