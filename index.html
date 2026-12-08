@@ -102,9 +102,69 @@
   </div>
   <div class="ecosystem-strip"><span class="eyebrow">BUILT WITH A2UI</span><b>ByteDance</b><b>Atlassian</b><b>Gemini</b><b>Google Cloud</b><a href="https://a2ui.org/" target="_blank" rel="noopener noreferrer"><span data-lang="ko">프로젝트 보기 ↗</span><span data-lang="zh">查看项目 ↗</span></a></div>
   <div class="renderer-strip"><span class="eyebrow">RENDERS NATIVELY IN</span><b>React</b><b>Lit</b><b>Angular</b><b>Flutter</b><b>SwiftUI</b><b>Jetpack Compose</b><span data-lang="ko">외 커뮤니티 renderer</span><span data-lang="zh">及社区 renderer</span></div>
-  <div class="home-actions"><a href="https://a2ui.org/quickstart/" target="_blank" rel="noopener noreferrer"><span data-lang="ko">5분 Quickstart 시작 ↗</span><span data-lang="zh">开始 5 分钟快速上手 ↗</span></a><a href="https://go.copilotkit.ai/" target="_blank" rel="noopener noreferrer"><span data-lang="ko">Playground 열기 ↗</span><span data-lang="zh">打开 Playground ↗</span></a></div>
+  <div class="home-actions"><a href="#quickstart"><span data-lang="ko">5분 Quickstart 시작 ↓</span><span data-lang="zh">开始 5 分钟快速上手 ↓</span></a><a href="https://go.copilotkit.ai/" target="_blank" rel="noopener noreferrer"><span data-lang="ko">Playground 열기 ↗</span><span data-lang="zh">打开 Playground ↗</span></a></div>
   <div class="home-cli"><code>npx skills add a2ui-project/a2ui</code><button type="button" id="copy-a2ui-command"><span class="copy-default" data-lang="ko">명령 복사</span><span class="copy-default" data-lang="zh">复制命令</span><span class="copy-done" data-lang="ko">복사됨</span><span class="copy-done" data-lang="zh">已复制</span></button><span data-lang="ko">프로젝트에 A2UI agent skill 추가</span><span data-lang="zh">向项目添加 A2UI agent skill</span></div>
   <p class="home-license">A2UI · APACHE 2.0 · <span data-lang="ko">오픈소스 프로젝트</span><span data-lang="zh">开源项目</span></p>
+</section>
+<section id="quickstart" class="section-block quickstart" aria-labelledby="quickstart-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">QUICKSTART · TRAVEL A2UI</p><h2 id="quickstart-title"><span data-lang="ko">Travel A2UI를 로컬에서 실행하세요.</span><span data-lang="zh">在本地运行 Travel A2UI。</span></h2></div>
+    <p class="muted"><span data-lang="ko">A2UI Labs의 학습용 여행 플래너입니다. Python 에이전트 서버 하나가 React와 Flutter 클라이언트를 제공합니다.</span><span data-lang="zh">这是 A2UI Labs 的旅行规划示例。一个 Python 智能体服务器为 React 和 Flutter 客户端提供服务。</span></p>
+  </div>
+  <div class="quickstart-grid">
+    <div class="quickstart-panel">
+      <label for="quickstart-mode"><span data-lang="ko">실행할 클라이언트</span><span data-lang="zh">选择客户端</span></label>
+      <select id="quickstart-mode">
+        <option value="both">Web + Mobile</option>
+        <option value="react">Web only · React</option>
+        <option value="flutter">Mobile only · Flutter</option>
+      </select>
+      <p><span data-lang="ko">터미널에서 실행하세요. Windows에서는 WSL을 사용합니다.</span><span data-lang="zh">在终端运行。Windows 用户请使用 WSL。</span></p>
+      <p><strong><span data-lang="ko">사전 준비</span><span data-lang="zh">环境要求</span></strong> · Git · Python 3.11+<span data-quickstart-client="react"> · Node.js 20+</span><span data-quickstart-client="flutter"> · Flutter 3.47+</span></p>
+      <div class="code-window"><pre><code>git clone https://github.com/a2ui-project/labs
+cd labs/samples/travel-a2ui
+./scripts/quickstart.sh <span id="quickstart-argument">both</span></code></pre></div>
+      <p><span data-lang="ko">스크립트가 <code>.venv</code>에 서버를 설치하고 선택한 클라이언트를 빌드한 뒤 8080 포트에서 실행합니다. 터미널을 열어 두고 아래 주소에 접속하세요.</span><span data-lang="zh">脚本会把服务器安装到 <code>.venv</code>，构建所选客户端并在 8080 端口启动服务。保持终端运行，然后打开下列地址。</span></p>
+      <ul class="quickstart-urls">
+        <li data-quickstart-client="react">React · <a href="http://127.0.0.1:8080/">http://127.0.0.1:8080/</a></li>
+        <li data-quickstart-client="flutter">Flutter · <a href="http://127.0.0.1:8080/flutter/">http://127.0.0.1:8080/flutter/</a></li>
+      </ul>
+      <p><span data-lang="ko">서버 상태는 별도 터미널에서 <code>curl -fsS http://127.0.0.1:8080/api/healthz</code>를 실행해 확인합니다.</span><span data-lang="zh">在另一个终端运行 <code>curl -fsS http://127.0.0.1:8080/api/healthz</code>，检查服务是否就绪。</span></p>
+    </div>
+    <div class="quickstart-panel">
+      <label for="quickstart-prompt"><span data-lang="ko">코딩 에이전트로 실행하기</span><span data-lang="zh">让编程智能体运行示例</span></label>
+      <p><span data-lang="ko">선택한 모드의 프롬프트를 Codex, Claude Code 또는 Cursor에 붙여 넣으세요.</span><span data-lang="zh">将所选模式的提示词粘贴到 Codex、Claude Code 或 Cursor。</span></p>
+      <textarea id="quickstart-prompt" rows="5" readonly>Help me run the Travel A2UI sample in Web + Mobile mode. Use https://a2ui.org/quickstart/agent.md as the guide and run ./scripts/quickstart.sh both from labs/samples/travel-a2ui. Verify the local server and show me how the catalog, Express output, and A2UI messages connect.</textarea>
+      <button class="pill" id="copy-quickstart-prompt" type="button"><span data-lang="ko">프롬프트 복사</span><span data-lang="zh">复制提示词</span></button>
+      <div class="quickstart-status" role="status">
+        <div id="quickstart-copied" hidden><span data-lang="ko">복사했습니다.</span><span data-lang="zh">已复制。</span></div>
+        <div id="quickstart-copy-fallback" hidden><span data-lang="ko">선택한 텍스트를 직접 복사하세요.</span><span data-lang="zh">请手动复制已选中的文本。</span></div>
+      </div>
+      <h3><span data-lang="ko">실행 후 확인할 것</span><span data-lang="zh">运行后可以查看什么</span></h3>
+      <p data-quickstart-client="react"><span data-lang="ko">React는 키 없이 녹화된 여행 예제를 보여줍니다. <b>Catalog</b>에서 컴포넌트를, <b>Wire</b>에서 모델의 Express와 클라이언트가 받은 JSON을 비교해 보세요.</span><span data-lang="zh">React 无需密钥即可查看预录行程。在 <b>Catalog</b> 查看组件，在 <b>Wire</b> 比较模型生成的 Express 与客户端收到的 JSON。</span></p>
+      <p data-quickstart-client="flutter"><span data-lang="ko">Flutter는 모바일 화면 크기로 표시되는 웹 빌드입니다. 브라우저에서 실행할 수 있습니다.</span><span data-lang="zh">Flutter 示例是采用手机布局的 Web 构建，可直接在浏览器中运行。</span></p>
+      <p><span data-lang="ko">에이전트와 실시간으로 대화하려면 앱이 요청할 때 <a href="https://aistudio.google.com/apikey">Gemini API 키</a>를 입력하세요. 예를 들어 4월에 두 명이 6일 동안 마드리드로 여행하는 일정을 요청해 보세요.</span><span data-lang="zh">若要与智能体实时对话，请在应用提示时输入 <a href="https://aistudio.google.com/apikey">Gemini API 密钥</a>。例如，请它规划四月两人去马德里的六天行程。</span></p>
+    </div>
+  </div>
+  <div class="quickstart-files">
+    <h3><span data-lang="ko">샘플 코드에서 A2UI 흐름 찾기</span><span data-lang="zh">在示例代码中找到 A2UI 流程</span></h3>
+    <dl>
+      <dt><span data-lang="ko">카탈로그와 도구</span><span data-lang="zh">目录与工具</span></dt><dd><code>catalogs/a2ui-travel/catalog.json</code> · <code>data/tools.json</code></dd>
+      <dt><span data-lang="ko">스킬 생성</span><span data-lang="zh">生成技能</span></dt><dd><code>scripts/build_skills.py</code> → <code>skills/</code></dd>
+      <dt><span data-lang="ko">에이전트와 검증</span><span data-lang="zh">智能体与校验</span></dt><dd><code>apps/server/src/travel_a2ui/brain/</code> · <code>catalog.py</code></dd>
+      <dt><span data-lang="ko">렌더러</span><span data-lang="zh">渲染器</span></dt><dd><code>renderers/react/</code> · <code>renderers/flutter/</code></dd>
+      <dt>MessageProcessor</dt><dd><code>apps/web/src/surfaces.ts</code> · <code>apps/flutter/lib/chat.dart</code></dd>
+    </dl>
+    <p><span data-lang="ko">서버가 Express를 검증해 A2UI JSON을 SSE로 보냅니다. 클라이언트의 <code>MessageProcessor</code>는 메시지로 surface와 데이터를 갱신하고, 사용자 조작을 action으로 돌려보냅니다.</span><span data-lang="zh">服务器校验 Express，并通过 SSE 发送 A2UI JSON。客户端的 <code>MessageProcessor</code> 更新 surface 与数据，并将用户操作作为 action 发回。</span></p>
+  </div>
+  <div class="source-links">
+    <a href="https://a2ui.org/quickstart/"><span data-lang="ko">공식 Quickstart</span><span data-lang="zh">官方快速入门</span></a>
+    <a href="https://a2ui.org/quickstart/agent.md"><span data-lang="ko">공식 에이전트 지침</span><span data-lang="zh">官方智能体指南</span></a>
+    <a href="https://a2ui.org/quickstart/step-by-step/"><span data-lang="ko">단계별 실습</span><span data-lang="zh">分步操作指南</span></a>
+    <a href="https://github.com/a2ui-project/labs/tree/main/samples/travel-a2ui">Travel A2UI · GitHub</a>
+    <a href="https://a2ui-editor.ag-ui.com/">A2UI Composer</a>
+    <a href="https://go.copilotkit.ai/">A2UI Playground</a>
+  </div>
 </section>
 <section id="architecture" class="section-block">
   <div class="section-heading"><div><p class="eyebrow">THE BOUNDARY</p><h2><span data-lang="ko">에이전트가 화면을<br>소유하지는 않습니다.</span><span data-lang="zh">智能体并不拥有<br>整个应用界面。</span></h2></div><p class="muted"><span data-lang="ko">A2UI가 정의하는 건 화면의 한 영역인 surface입니다. 앱의 내비게이션과 바깥 UI는 앱이 계속 소유합니다.</span><span data-lang="zh">A2UI 描述屏幕中的一个 surface。导航、应用外壳和其他界面仍由应用掌控。</span></p></div>

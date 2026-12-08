@@ -36,3 +36,6 @@ Map each official homepage section in order, preserve its examples and compariso
 
 ## Intent stage interaction
 Recreate the official `ic-stage` behavior as a local interactive preview: selecting PLAN, EXPLAIN, HOST, or FIX changes the user prompt and the corresponding A2UI surface in the Marigold Market stage.
+
+## Travel A2UI Quickstart
+Add a bilingual, in-page run guide with the three official launch modes, a coding-agent prompt, and the sample architecture. Verify mode switching locally and on GitHub Pages.

@@ -1,4 +1,4 @@
-﻿# Checklist
+# Checklist
 
 - [x] Inspect the complete A2UI Overview structure and the design reference.
 - [x] Build the complete Korean/Chinese explainer with original diagrams and live interaction.
@@ -29,3 +29,8 @@
 - [x] Verify selection, language display, and mobile layout; publish the update.
 - [x] Replace English-only Docs summaries with accurate topic-specific bilingual descriptions.
 - [x] Verify content coverage, links, language switching, responsive layout, and publish.
+
+## Travel A2UI Quickstart
+- [x] Add the bilingual quickstart and wire up the three launch modes.
+- [x] Verify commands, language switching, and browser layout.
+- [x] Confirm the existing Pages publishing source and run publication preflight checks.

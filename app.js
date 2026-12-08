@@ -220,3 +220,43 @@ copySkillCommand?.addEventListener('click', async () => {
     copySkillCommand.title = 'Select and copy the command shown next to this button.';
   }
 });
+
+
+const quickstart = document.querySelector('#quickstart');
+const quickstartMode = quickstart.querySelector('#quickstart-mode');
+const quickstartPrompt = quickstart.querySelector('#quickstart-prompt');
+const quickstartCopied = quickstart.querySelector('#quickstart-copied');
+const quickstartCopyFallback = quickstart.querySelector('#quickstart-copy-fallback');
+
+function showQuickstartMode() {
+  const mode = quickstartMode.value;
+  const label = quickstartMode.selectedOptions[0].textContent;
+  const command = './scripts/quickstart.sh ' + mode;
+
+  quickstart.querySelector('#quickstart-argument').textContent = mode;
+  quickstart.querySelectorAll('[data-quickstart-client]').forEach((item) => {
+    item.hidden = mode !== 'both' && mode !== item.dataset.quickstartClient;
+  });
+
+  quickstartPrompt.value = 'Help me run the Travel A2UI sample in ' + label + ' mode. ' +
+    'Use https://a2ui.org/quickstart/agent.md as the guide and run ' + command +
+    ' from labs/samples/travel-a2ui. Verify the local server and show me how the catalog, ' +
+    'Express output, and A2UI messages connect.';
+  quickstartCopied.hidden = true;
+  quickstartCopyFallback.hidden = true;
+}
+
+quickstartMode.addEventListener('change', showQuickstartMode);
+quickstart.querySelector('#copy-quickstart-prompt').addEventListener('click', async () => {
+  quickstartCopied.hidden = true;
+  quickstartCopyFallback.hidden = true;
+  try {
+    await navigator.clipboard.writeText(quickstartPrompt.value);
+    quickstartCopied.hidden = false;
+  } catch {
+    quickstartPrompt.focus();
+    quickstartPrompt.select();
+    quickstartCopyFallback.hidden = false;
+  }
+});
+showQuickstartMode();
