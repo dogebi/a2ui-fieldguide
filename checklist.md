@@ -4,5 +4,5 @@
 - [x] Build the complete Korean/Chinese explainer with original diagrams and live interaction.
 - [x] Add project metadata, source attribution, accessibility, and responsive behavior.
 - [x] Run local syntax/content checks and inspect desktop and 390px mobile views.
-- [ ] Commit, create `dogebi/a2ui-fieldguide`, push, and enable GitHub Pages.
-- [ ] Confirm the published URL returns the site.
+- [x] Commit, create `dogebi/a2ui-fieldguide`, push, and enable GitHub Pages.
+- [x] Confirm the published URL returns the site with HTTP 200.
