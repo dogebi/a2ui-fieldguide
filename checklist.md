@@ -24,5 +24,6 @@
 - [x] Re-audit every section of the official landing page.
 - [x] Expand homepage examples, product claims, spectrum tradeoffs, ecosystem and next steps in Korean and Chinese.
 - [x] Add the source homepage's “Custom UI for each user's intent” section heading and localized explanation.
+- [x] Add the “Generative UI spectrum with A2UI” section heading and localized explanation of the three implementation forms.
 - [x] Replace English-only Docs summaries with accurate topic-specific bilingual descriptions.
 - [x] Verify content coverage, links, language switching, responsive layout, and publish.
