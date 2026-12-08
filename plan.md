@@ -27,3 +27,6 @@ Explain catalog/schema, skill generation, domain tools and agent runtime, prompt
 The reference's teal/editorial palette and bilingual navigation fit the requested style. The A2UI subject should not reuse video frames or generic cards; use an original protocol-flow diagram and a live booking surface instead. Keep the official source linked and paraphrase its explanations rather than reproducing its article text verbatim.
 ## 추가 범위
 공식 홈의 소개, 사용 사례, 렌더러 생태계와 생성 UI 선택지를 요약한다. Docs 사이드바 메뉴 전체를 주제별 색인과 공식 링크로 추가하고, 기존 한국어·중국어 전환 및 반응형 스타일을 유지한다.
+
+## Animation follow-up
+Recreate the official masthead visual as a responsive local animation: one A2UI message fans out to TV, desktop, tablet, phone, and watch previews; rotate through order, spend-chart, and delivery-slot payloads; pause offscreen and honor reduced-motion settings.

@@ -106,3 +106,64 @@ try {
 } catch {}
 setVersion('1');
 showStep(0);
+
+const formFactorRoot = document.querySelector('#hero-form-factors');
+if (formFactorRoot && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const formFactorDevices = [...formFactorRoot.querySelectorAll('.ff-device')];
+  const messageLines = [...formFactorRoot.querySelectorAll('.ff-message-line')];
+  const messages = [
+    { state: 'is-order', lines: [['createSurface', '"home"'], ['Card', '"Order #7731"'], ['Text', '"Arrives 8:12am"'], ['Button', '"Reorder"']] },
+    { state: 'is-weekly', lines: [['updateComponents', ''], ['Card', '"Weekly spend"'], ['BarChart', '"$86 → $109"'], ['Button', '"Set a $90 cap"']] },
+    { state: 'is-slots', lines: [['updateComponents', ''], ['Card', '"Delivery slot"'], ['ChoiceGroup', '"Sat · 10am"'], ['Button', '"Book this slot"']] },
+  ];
+  let messageIndex = 0;
+  let animationTimers = [];
+  let isInView = false;
+  const scheduleAnimation = (callback, delay) => animationTimers.push(window.setTimeout(callback, delay));
+  const stopAnimation = () => {
+    animationTimers.forEach(window.clearTimeout);
+    animationTimers = [];
+  };
+  const playMessage = () => {
+    stopAnimation();
+    const message = messages[messageIndex];
+    formFactorRoot.classList.remove('is-order', 'is-weekly', 'is-slots');
+    formFactorDevices.forEach((device) => device.classList.add('is-wait'));
+    messageLines.forEach((line) => line.classList.remove('is-visible'));
+    message.lines.forEach(([component, value], index) => {
+      scheduleAnimation(() => {
+        const line = messageLines[index];
+        if (!line) return;
+        line.querySelector('b').textContent = component;
+        line.querySelector('span').textContent = value;
+        line.classList.add('is-visible');
+      }, 100 + index * 150);
+    });
+    formFactorDevices.forEach((device, index) => {
+      scheduleAnimation(() => {
+        formFactorRoot.classList.add(message.state);
+        device.classList.remove('is-wait', 'is-paint');
+        void device.offsetWidth;
+        device.classList.add('is-paint');
+      }, 920 + index * 90);
+    });
+    scheduleAnimation(() => {
+      messageIndex = (messageIndex + 1) % messages.length;
+      if (isInView) playMessage();
+    }, 4300);
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      isInView = entry.isIntersecting;
+      if (isInView) playMessage();
+      else stopAnimation();
+    }, { threshold: 0.2 }).observe(formFactorRoot);
+  } else {
+    isInView = true;
+    playMessage();
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAnimation();
+    else if (isInView) playMessage();
+  });
+}

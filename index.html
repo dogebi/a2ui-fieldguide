@@ -12,7 +12,7 @@
 <a class="skip" href="#main"><span data-lang="ko">본문으로 건너뛰기</span><span data-lang="zh">跳到正文</span></a><div class="reading-progress" aria-hidden="true"><i></i></div>
 <header class="top shell">
   <a class="brand" href="./">dogebi <span>/ FIELDGUIDE 02</span></a>
-  <nav aria-label="목차"><a href="#official-home"><span data-lang="ko">?</span><span data-lang="zh">??</span></a><a href="#docs-index"><span data-lang="ko">Docs</span><span data-lang="zh">??</span></a><a href="#architecture"><span data-lang="ko">구조</span><span data-lang="zh">架构</span></a><a href="#journey"><span data-lang="ko">생성 과정</span><span data-lang="zh">生成流程</span></a><a href="#wire"><span data-lang="ko">메시지</span><span data-lang="zh">消息</span></a><a href="#try"><span data-lang="ko">직접 해보기</span><span data-lang="zh">动手试试</span></a></nav>
+  <nav aria-label="목차"><a href="#official-home"><span data-lang="ko">&#54856;</span><span data-lang="zh">&#39318;&#39029;</span></a><a href="#docs-index"><span data-lang="ko">Docs</span><span data-lang="zh">&#25991;&#26723;</span></a><a href="#architecture"><span data-lang="ko">구조</span><span data-lang="zh">架构</span></a><a href="#journey"><span data-lang="ko">생성 과정</span><span data-lang="zh">生成流程</span></a><a href="#wire"><span data-lang="ko">메시지</span><span data-lang="zh">消息</span></a><a href="#try"><span data-lang="ko">직접 해보기</span><span data-lang="zh">动手试试</span></a></nav>
   <div class="prefs"><div class="languages" role="group" aria-label="언어"><button type="button" data-set-lang="ko" aria-pressed="true">KO</button><button type="button" data-set-lang="zh" aria-pressed="false">CN</button></div><button class="pill" id="theme" type="button"><span data-lang="ko">다크 모드</span><span data-lang="zh">深色模式</span></button><button class="pill" id="present" type="button" aria-pressed="false"><span data-lang="ko">발표 모드</span><span data-lang="zh">演示模式</span></button></div>
 </header>
 <main id="main" class="shell">
@@ -22,7 +22,34 @@
   <p class="lead"><span data-lang="ko">A2UI는 에이전트가 UI를 묘사하고, 앱이 자기 위젯으로 그린 뒤, 사용자의 명시적인 행동을 다시 에이전트에 돌려주는 프로토콜입니다.</span><span data-lang="zh">A2UI 让智能体描述界面，由应用使用自己的控件渲染，再把用户明确触发的操作发回智能体。</span></p>
   <a class="primary" href="#architecture"><span data-lang="ko">흐름부터 보기 ↓</span><span data-lang="zh">从流程开始 ↓</span></a>
   <div class="stats"><div><b>6</b><span data-lang="ko">생성 단계</span><span data-lang="zh">个生成阶段</span></div><div><b>3</b><span data-lang="ko">핵심 메시지</span><span data-lang="zh">种核心消息</span></div><div><b>2</b><span data-lang="ko">프로토콜 버전</span><span data-lang="zh">个协议版本</span></div></div></div>
-  <div class="hero-visual"><div class="diagram-head"><span data-lang="ko">한 번의 왕복</span><span data-lang="zh">一次完整往返</span><span class="diagram-live"><i></i> LIVE TRACE</span></div>
+  <div class="hero-visual"><div class="a2-masthead__visual astro-j7pv25f6" id="hero-form-factors" role="img" aria-label="A2UI message renders natively on TV, desktop, tablet, phone, and watch">
+    <div class="ff-stage">
+      <svg class="ff-wires" viewBox="0 0 600 250" preserveAspectRatio="none" aria-hidden="true">
+        <g class="ff-wire-base"><path d="M300 78 C300 130 53 144 53 183"/><path d="M300 78 C300 132 176 145 176 183"/><path d="M300 78 C300 132 299 145 299 183"/><path d="M300 78 C300 130 422 145 422 183"/><path d="M300 78 C300 126 545 142 545 183"/></g>
+        <g class="ff-wire-packets"><path style="--delay:0s" d="M300 78 C300 130 53 144 53 183"/><path style="--delay:.32s" d="M300 78 C300 132 176 145 176 183"/><path style="--delay:.64s" d="M300 78 C300 132 299 145 299 183"/><path style="--delay:.96s" d="M300 78 C300 130 422 145 422 183"/><path style="--delay:1.28s" d="M300 78 C300 126 545 142 545 183"/></g>
+        <rect class="ff-source-dot" x="296" y="74" width="8" height="8"/>
+      </svg>
+      <article class="ff-message">
+        <div class="ff-message-head"><span>A2UI MESSAGE</span><span class="ff-stream-state"><i></i> STREAMING</span></div>
+        <div class="ff-message-lines"><p class="ff-message-line is-visible"><b>createSurface</b><span>"home"</span></p><p class="ff-message-line is-visible"><b>Card</b><span>"Order #7731"</span></p><p class="ff-message-line is-visible"><b>Text</b><span>"Arrives 8:12am"</span></p><p class="ff-message-line is-visible"><b>Button</b><span>"Reorder"</span><i class="ff-caret"></i></p></div>
+      </article>
+      <div class="ff-devices">
+        <article class="ff-device ff-tv" data-device="tv"><div class="ff-screen"><div class="ff-ui"><i class="ui-title"></i><div class="ui-content"><i></i><i></i><i></i></div><div class="ui-chart"><i></i><i></i><i></i><i></i><i></i></div><div class="ui-options"><i></i><i></i><i></i></div><i class="ui-button"></i></div></div><i class="ff-hardware"></i><span>TV</span></article>
+        <article class="ff-device ff-laptop" data-device="desktop"><div class="ff-screen"><div class="ff-ui"><i class="ui-title"></i><div class="ui-content"><i></i><i></i><i></i></div><div class="ui-chart"><i></i><i></i><i></i><i></i><i></i></div><div class="ui-options"><i></i><i></i><i></i></div><i class="ui-button"></i></div></div><i class="ff-hardware"></i><span>DESKTOP</span></article>
+        <article class="ff-device ff-tablet" data-device="tablet"><div class="ff-screen"><div class="ff-ui"><i class="ui-title"></i><div class="ui-content"><i></i><i></i><i></i></div><div class="ui-chart"><i></i><i></i><i></i><i></i><i></i></div><div class="ui-options"><i></i><i></i><i></i></div><i class="ui-button"></i></div></div><span>TABLET</span></article>
+        <article class="ff-device ff-phone" data-device="phone"><div class="ff-screen"><div class="ff-ui"><i class="ui-title"></i><div class="ui-content"><i></i><i></i><i></i></div><div class="ui-chart"><i></i><i></i><i></i><i></i><i></i></div><div class="ui-options"><i></i><i></i><i></i></div><i class="ui-button"></i></div></div><i class="ff-island"></i><span>PHONE</span></article>
+        <article class="ff-device ff-watch" data-device="watch"><div class="ff-band"></div><div class="ff-screen"><div class="ff-ui"><i class="ui-title"></i><div class="ui-content"><i></i><i></i><i></i></div><div class="ui-chart"><i></i><i></i><i></i><i></i><i></i></div><div class="ui-options"><i></i><i></i><i></i></div><i class="ui-button"></i></div></div><span>WATCH</span></article>
+      </div>
+    </div>
+    <p class="ff-caption"><span data-lang="ko">한 개의 메시지, 화면마다 자연스러운 레이아웃</span><span data-lang="zh">同一条消息，为每种屏幕原生排版</span></p>
+  </div></div>
+</section>
+
+<section id="architecture" class="section-block">
+  <div class="section-heading"><div><p class="eyebrow">THE BOUNDARY</p><h2><span data-lang="ko">에이전트가 화면을<br>소유하지는 않습니다.</span><span data-lang="zh">智能体并不拥有<br>整个应用界面。</span></h2></div><p class="muted"><span data-lang="ko">A2UI가 정의하는 건 화면의 한 영역인 surface입니다. 앱의 내비게이션과 바깥 UI는 앱이 계속 소유합니다.</span><span data-lang="zh">A2UI 描述屏幕中的一个 surface。导航、应用外壳和其他界面仍由应用掌控。</span></p></div>
+  <div class="boundary-grid"><article><span class="role-mark">A</span><h3><span data-lang="ko">에이전트 쪽</span><span data-lang="zh">智能体一侧</span></h3><p><span data-lang="ko">SDK에 카탈로그를 제공하면 스킬 생성기가 모델 지침과 문법을 만듭니다. 모델 실행기와 도메인 API는 SDK 바깥에서 동작하고, UI 표현을 컴파일러에 전달합니다.</span><span data-lang="zh">SDK 接收组件目录后生成模型指令和语法。模型运行时与领域 API 位于 SDK 之外，负责调用工具并把界面描述交给编译器。</span></p><small>catalog → skill → compile</small></article>
+  <article><span class="role-mark client-mark">C</span><h3><span data-lang="ko">클라이언트 쪽</span><span data-lang="zh">客户端一侧</span></h3><p><span data-lang="ko">앱은 renderer와 UI 구성 요소 구현을 호스팅합니다. Flutter·웹·SwiftUI·Compose 앱은 각자 자기 위젯으로 같은 프로토콜을 화면에 그릴 수 있습니다.</span><span data-lang="zh">应用托管 renderer 和组件实现。Flutter、Web、SwiftUI、Compose 客户端可用各自控件渲染同一协议。</span></p><small>messages → native widgets</small></article></div>
+  <div class="architecture-map"><div class="hero-visual"><div class="diagram-head"><span data-lang="ko">한 번의 왕복</span><span data-lang="zh">一次完整往返</span><span class="diagram-live"><i></i> LIVE TRACE</span></div>
   <svg class="pipeline" viewBox="0 0 660 390" role="img" aria-labelledby="pipe-title pipe-desc"><title id="pipe-title">A2UI 파이프라인</title><desc id="pipe-desc">서버 에이전트에서 검증된 UI 메시지가 전송 계층을 거쳐 클라이언트로 전달되고 action이 돌아옵니다.</desc>
   <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".16"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
   <rect width="660" height="390" fill="url(#grid)"/><rect class="zone" x="18" y="36" width="260" height="278" rx="5"/><rect class="zone client-zone" x="382" y="36" width="260" height="278" rx="5"/>
@@ -34,13 +61,7 @@
   <rect class="node surface" x="406" y="199" width="212" height="76" rx="4"/><text class="node-title" x="422" y="227" data-ko="화면 Surface" data-zh="界面 Surface">화면 Surface</text><text class="node-sub" x="422" y="250" data-ko="상태 편집은 앱 안에서" data-zh="状态在客户端本地更新">상태 편집은 앱 안에서</text>
   <path class="wire outgoing" d="M256 190C276 190 279 144 296 144M364 144C383 144 387 136 406 136" marker-end="url(#arrow)"/><path class="wire outgoing second" d="M256 242C280 242 275 239 296 239M364 239C382 239 388 237 406 237" marker-end="url(#arrow)"/><path class="wire returning" d="M406 259C388 295 382 296 364 296M296 296C278 296 274 288 256 288" marker-end="url(#arrow)"/>
   <text class="wire-note" x="330" y="81" text-anchor="middle" data-ko="UI + DATA ↓" data-zh="UI + DATA ↓">UI + DATA ↓</text><text class="wire-note return-note" x="330" y="333" text-anchor="middle">↑ action(context)</text><text class="svg-caption" x="22" y="370" data-ko="에이전트는 구조를 말하고, 앱은 허용한 컴포넌트만 그립니다." data-zh="智能体描述结构，应用只渲染目录中允许的组件。">에이전트는 구조를 말하고, 앱은 허용한 컴포넌트만 그립니다。</text></svg>
-  <p class="caption"><span data-lang="ko">개념을 설명하기 위해 새로 그린 구조도입니다.</span><span data-lang="zh">为说明概念而原创绘制的架构图。</span></p></div>
-</section>
-
-<section id="architecture" class="section-block">
-  <div class="section-heading"><div><p class="eyebrow">THE BOUNDARY</p><h2><span data-lang="ko">에이전트가 화면을<br>소유하지는 않습니다.</span><span data-lang="zh">智能体并不拥有<br>整个应用界面。</span></h2></div><p class="muted"><span data-lang="ko">A2UI가 정의하는 건 화면의 한 영역인 surface입니다. 앱의 내비게이션과 바깥 UI는 앱이 계속 소유합니다.</span><span data-lang="zh">A2UI 描述屏幕中的一个 surface。导航、应用外壳和其他界面仍由应用掌控。</span></p></div>
-  <div class="boundary-grid"><article><span class="role-mark">A</span><h3><span data-lang="ko">에이전트 쪽</span><span data-lang="zh">智能体一侧</span></h3><p><span data-lang="ko">SDK에 카탈로그를 제공하면 스킬 생성기가 모델 지침과 문법을 만듭니다. 모델 실행기와 도메인 API는 SDK 바깥에서 동작하고, UI 표현을 컴파일러에 전달합니다.</span><span data-lang="zh">SDK 接收组件目录后生成模型指令和语法。模型运行时与领域 API 位于 SDK 之外，负责调用工具并把界面描述交给编译器。</span></p><small>catalog → skill → compile</small></article>
-  <article><span class="role-mark client-mark">C</span><h3><span data-lang="ko">클라이언트 쪽</span><span data-lang="zh">客户端一侧</span></h3><p><span data-lang="ko">앱은 renderer와 UI 구성 요소 구현을 호스팅합니다. Flutter·웹·SwiftUI·Compose 앱은 각자 자기 위젯으로 같은 프로토콜을 화면에 그릴 수 있습니다.</span><span data-lang="zh">应用托管 renderer 和组件实现。Flutter、Web、SwiftUI、Compose 客户端可用各自控件渲染同一协议。</span></p><small>messages → native widgets</small></article></div>
+  <p class="caption"><span data-lang="ko">개념을 설명하기 위해 새로 그린 구조도입니다.</span><span data-lang="zh">为说明概念而原创绘制的架构图。</span></p></div></div>
   <aside class="note"><b>A2UI</b><p><span data-lang="ko">서버가 임의 HTML이나 실행 코드를 보내는 모델이 아닙니다. 클라이언트 카탈로그가 허용한 컴포넌트와 속성으로 UI를 제한합니다.</span><span data-lang="zh">这不是服务器下发任意 HTML 或可执行代码的模式。客户端目录限定了可用组件和属性。</span></p></aside>
 </section>
 
@@ -121,6 +142,7 @@
     <div><p class="eyebrow">A2UI · OFFICIAL HOME</p><h2><span data-lang="ko">사용자의 목적에 맞춰 생성되는 UI</span><span data-lang="zh">随用户目标生成的界面</span></h2></div>
     <p class="muted"><span data-lang="ko">A2UI는 에이전트가 인터랙티브 화면을 설명하고 앱이 자체 네이티브 컴포넌트로 렌더링하는 오픈소스 생성 UI 프레임워크입니다. 등록된 컴포넌트만 사용해 브랜드에 맞고 예측 가능하며 안전한 UI를 전달합니다.</span><span data-lang="zh">A2UI 是开源生成式 UI 框架：智能体描述交互界面，应用使用自身原生组件渲染。它只使用已注册组件，提供符合品牌、可预测且安全的界面。</span></p>
   </div>
+
   <div class="home-intents">
     <article><span class="home-index">01 / PLAN</span><h3><span data-lang="ko">계획</span><span data-lang="zh">规划</span></h3><p><span data-lang="ko">식단·예산에 맞는 메뉴와 장바구니를 구성합니다.</span><span data-lang="zh">根据饮食与预算组合菜单和购物篮。</span></p></article>
     <article><span class="home-index">02 / EXPLAIN</span><h3><span data-lang="ko">설명</span><span data-lang="zh">解释</span></h3><p><span data-lang="ko">지출 차이와 변동 항목, 다음 조치를 보여줍니다.</span><span data-lang="zh">展示支出差异、变动项目和后续操作。</span></p></article>

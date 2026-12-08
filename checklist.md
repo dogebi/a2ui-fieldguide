@@ -13,3 +13,9 @@
 - [x] Docs 사이드바 전 항목의 이중언어 색인 추가.
 - [x] 내부 앵커, 외부 링크, 언어 표시, 반응형 레이아웃 검증.
 - [x] 변경사항 커밋 및 GitHub Pages 배포.
+
+## Masthead animation
+- [x] Inspect the official masthead visual markup, motion, responsive geometry, and reduced-motion behavior.
+- [x] Recreate the visual in the A2UI Fieldguide masthead and connect its message states to all five form factors.
+- [x] Verify reduced motion, language switching, and responsive overflow.
+- [x] Commit and publish the animation update.
