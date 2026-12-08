@@ -33,3 +33,6 @@ Recreate the official masthead visual as a responsive local animation: one A2UI 
 
 ## Content fidelity pass
 Map each official homepage section in order, preserve its examples and comparison claims with original Korean/Chinese phrasing, and give every Docs sidebar card a topic-specific bilingual description. Keep official links for details and changing specifications.
+
+## Intent stage interaction
+Recreate the official `ic-stage` behavior as a local interactive preview: selecting PLAN, EXPLAIN, HOST, or FIX changes the user prompt and the corresponding A2UI surface in the Marigold Market stage.

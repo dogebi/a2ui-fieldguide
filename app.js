@@ -168,6 +168,38 @@ if (formFactorRoot && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
   });
 }
 
+const intentTabs = [...document.querySelectorAll('[data-intent-trigger]')];
+const intentPrompts = [...document.querySelectorAll('[data-intent-prompt]')];
+const intentSurfaces = [...document.querySelectorAll('[data-intent-surface]')];
+const intentStage = document.querySelector('#intent-stage');
+if (intentTabs.length && intentStage) {
+  const selectIntent = (intent, focus = false) => {
+    intentTabs.forEach((tab) => {
+      const selected = tab.dataset.intentTrigger === intent;
+      tab.classList.toggle('is-active', selected);
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      if (selected) {
+        intentStage.setAttribute('aria-labelledby', tab.id);
+        if (focus) tab.focus();
+      }
+    });
+    intentPrompts.forEach((prompt) => { prompt.hidden = prompt.dataset.intentPrompt !== intent; });
+    intentSurfaces.forEach((surface) => { surface.hidden = surface.dataset.intentSurface !== intent; });
+  };
+  intentTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectIntent(tab.dataset.intentTrigger));
+    tab.addEventListener('keydown', (event) => {
+      if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? intentTabs.length - 1 : (index + (event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1) + intentTabs.length) % intentTabs.length;
+      selectIntent(intentTabs[next].dataset.intentTrigger, true);
+    });
+  });
+  const initialIntent = intentTabs.find((tab) => tab.getAttribute('aria-selected') === 'true')?.dataset.intentTrigger || intentTabs[0].dataset.intentTrigger;
+  selectIntent(initialIntent);
+}
+
 const spectrumRange = document.querySelector('#spectrum-level');
 const spectrumCards = [...document.querySelectorAll('[data-spectrum-card]')];
 if (spectrumRange && spectrumCards.length) {
